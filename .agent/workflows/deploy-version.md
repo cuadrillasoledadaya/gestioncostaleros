@@ -1,48 +1,27 @@
 ---
-description: Desplegar nueva versión con tag automático
+description: Desplegar nueva versión con script automático (X.X.XX)
 ---
 
 # Workflow: Desplegar Nueva Versión
 
-Este workflow se debe ejecutar **SIEMPRE** después de actualizar la versión en `package.json`.
+Este workflow automatiza la resubida de código asegurando el patrón estricto `X.X.XX` para el versionado de release.
 
 ## Pasos
 
 // turbo-all
 
-1. **Agregar cambios al stage**
+1. **Ejecutar el script de release**
 
 ```bash
-git add .
-```
-
-// turbo-all
-2. **Crear commit con mensaje de versión**
-
-```bash
-git commit -m "release: v[VERSION] - [DESCRIPCIÓN BREVE]"
-```
-
-// turbo-all
-3. **Crear tag con la versión**
-
-```bash
-git tag v[VERSION]
-```
-
-// turbo-all
-4. **Subir cambios y tags**
-
-```bash
-git push origin main --tags
+npm run release "Descripción del cambio"
 ```
 
 ## Notas Importantes
 
-- El tag SIEMPRE debe coincidir con la versión en `package.json`
-- Formato del tag: `v1.3.13` (con la "v" al inicio)
-- Los tags permiten que Vercel y otros sistemas identifiquen releases específicos
-- NUNCA olvidar el flag `--tags` al hacer push
+- El script de release (`scripts/auto-push.js`) se encarga automáticamente de todo.
+- Lee la versión actual, la incrementa (siguiendo que si patch llega a 100 vuelve a 00 y suma 1 al minor)
+- Ejecuta `git add`, `git commit`, `git tag` y `git push`.
+- Siempre añade la `v` al principio del tag (ej. `v1.0.01`).
 
 ## Verificación
 

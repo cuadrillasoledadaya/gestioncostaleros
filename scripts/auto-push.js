@@ -53,8 +53,11 @@ try {
     console.log(`➜ git tag v${newVersion}`);
     execSync(`git tag v${newVersion}`, { stdio: 'inherit' });
 
-    console.log('➜ git push origin main --tags');
-    execSync('git push origin main --tags', { stdio: 'inherit' });
+    // Detact current branch
+    const currentBranch = execSync('git branch --show-current').toString().trim() || 'main';
+
+    console.log(`➜ git push origin ${currentBranch} --tags`);
+    execSync(`git push origin ${currentBranch} --tags`, { stdio: 'inherit' });
 
     console.log(`\n🎉 RELEASE v${newVersion} COMPLETADA EXITOSAMENTE 🎉`);
 } catch (error) {
