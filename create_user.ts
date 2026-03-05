@@ -25,7 +25,7 @@ async function createSuperUser() {
         if (!userId) {
             // Attempt to sign in to get the user ID if sign up says already found but doesn't return full ID
             // or if it returns empty data when requiring email confirmation (though usually it returns user obj).
-            const { data: loginData, error: loginError } = await insforge.auth.signIn({
+            const { data: loginData, error: loginError } = await insforge.auth.signInWithPassword({
                 email,
                 password
             });
